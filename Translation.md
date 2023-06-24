@@ -23,6 +23,7 @@ THANKS! :D
 |--------------|-----------------------------------|-|
 | English (US) | ![](https://progress-bar.dev/100) | |
 | German (DE) | ![](https://progress-bar.dev/100) | |
-| Portuguese (BR) | ![](https://progress-bar.dev/0) | Work in Progress (by BizarrePenguin) |
+| Portuguese (BR) | ![](https://progress-bar.dev/0) | Work in Progress (by BizarrePenguin) |
+| Turkish (TR) | ![](https://progress-bar.dev/0) | |
 | All Other | ![](https://progress-bar.dev/0) | |
 
