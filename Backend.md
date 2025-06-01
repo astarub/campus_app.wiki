@@ -156,7 +156,7 @@ Here's the complete Appwrite backend documentation section for your coupons syst
    - Integer availableCoupons: ``appwrite databases createIntegerAttribute --databaseId coupons --collectionId coupons --key availableCoupons --required false --min 0 --max 999999 --xdefault null``
    - Integer couponUsesCounter: ``appwrite databases createIntegerAttribute --databaseId coupons --collectionId coupons --key couponUsesCounter --required false --min 0 --max 999999 --xdefault 0``
    - Integer voteCount: ``appwrite databases createIntegerAttribute --databaseId coupons --collectionId coupons --key voteCount --required false --min -999999 --max 999999 --xdefault 0``
-   -  (array of URLs) images : ``appwrite databases createStringAttribute --databaseId coupons --collectionId coupons --key images --required false --array true``
+   -  (array of URLs) images : ``appwrite databases createStringAttribute --databaseId coupons --collectionId coupons --key images --size 2048 --required false --array true``
 
 3. Create indexes:
    - ``appwrite databases createIndex --databaseId coupons --collectionId coupons --key titleIndex --type fulltext --attributes 'title'``
