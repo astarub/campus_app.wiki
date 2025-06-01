@@ -113,6 +113,56 @@ To create the required databases for the campus app, you have to run the followi
 3. Create an index for the ``study_courses`` collection:
    - ``appwrite databases createIndex --databaseId data --collectionId study_courses --key index --type key --attributes 'pId' --orders 'ASC'``
 
+
+Here's the complete Appwrite backend documentation section for your coupons system, formatted exactly like your original document for easy copy-pasting:
+
+### Coupons
+
+- Create the database:
+  - ``appwrite databases create --databaseId coupons --name 'Coupons'``
+
+#### couponUsers Collection
+
+1. Create the collection:
+   - ``appwrite databases createCollection --databaseId coupons --collectionId couponUsers --name 'CouponUsers' --permissions 'create("users")' --documentSecurity true``
+
+2. Create the attributes:
+   -  (List of Strings) favoriteCoupons: ``appwrite databases createStringAttribute --databaseId coupons --collectionId couponUsers --key favoriteCoupons --size 49 --required false --array true``
+   -(List of Strings) likedCoupons: ``appwrite databases createStringAttribute --databaseId coupons --collectionId couponUsers --key likedCoupons --size 49 --required false --array true``
+   - (List of Strings) dislikedCoupons: ``appwrite databases createStringAttribute --databaseId coupons --collectionId couponUsers --key dislikedCoupons --size 49 --required false --array true``
+   -(List of Strings) userMaxCoupons: ``appwrite databases createStringAttribute --databaseId coupons --collectionId couponUsers --key userMaxCoupons --size 49 --required false --array true``
+
+3. Create an index:
+   - ``appwrite databases createIndex --databaseId coupons --collectionId couponUsers --key userIndex --type key --attributes 'userId' --orders 'ASC'``
+
+#### coupons Collection
+
+1. Create the collection:
+   - ``appwrite databases createCollection --databaseId coupons --collectionId coupons --name 'Coupons' --permissions 'read("any")'``
+
+2. Create the attributes:
+   - String title: ``appwrite databases createStringAttribute --databaseId coupons --collectionId coupons --key title --size 50 --required true``
+   - String description: ``appwrite databases createStringAttribute --databaseId coupons --collectionId coupons --key description --size 99999 --required true``
+   - String provider: ``appwrite databases createStringAttribute --databaseId coupons --collectionId coupons --key provider --size 50 --required true``
+   - String discount: ``appwrite databases createStringAttribute --databaseId coupons --collectionId coupons --key discount --size 25 --required false --xdefault null``
+   - Float oldPrice: ``appwrite databases createFloatAttribute --databaseId coupons --collectionId coupons --key oldPrice --required false --min 0 --max 9999 --xdefault null``
+   - Float newPrice: ``appwrite databases createFloatAttribute --databaseId coupons --collectionId coupons --key newPrice --required false --min 0 --max 9999 --xdefault null``
+   - Url website: ``appwrite databases createUrlAttribute --databaseId coupons --collectionId coupons --key website --size 2048 --required false --xdefault null``
+   - Url location: ``appwrite databases createUrlAttribute --databaseId coupons --collectionId coupons --key location --size 2048 --required false --xdefault null``
+   - Enum category: ``appwrite databases createEnumAttribute --databaseId coupons --collectionId coupons --key category --elements Essen Technik Mode Reisen Sonstiges --required true``
+   - DateTime expiresAt: ``appwrite databases createDatetimeAttribute --databaseId coupons --collectionId coupons --key expiresAt --required false --xdefault null``
+   - String qrCode: ``appwrite databases createStringAttribute --databaseId coupons --collectionId coupons --key qrCode --size 999 --required false --xdefault null``
+   - String hiddenQrCode: ``appwrite databases createStringAttribute --databaseId coupons --collectionId coupons --key hiddenQrCode --size 999 --required false --xdefault null``
+   - Integer availableCoupons: ``appwrite databases createIntegerAttribute --databaseId coupons --collectionId coupons --key availableCoupons --required false --min 0 --max 999999 --xdefault null``
+   - Integer couponUsesCounter: ``appwrite databases createIntegerAttribute --databaseId coupons --collectionId coupons --key couponUsesCounter --required false --min 0 --max 999999 --xdefault 0``
+   - Integer voteCount: ``appwrite databases createIntegerAttribute --databaseId coupons --collectionId coupons --key voteCount --required false --min -999999 --max 999999 --xdefault 0``
+   -  (array of URLs) images : ``appwrite databases createStringAttribute --databaseId coupons --collectionId coupons --key images --size 2048 --required false --array true``
+
+3. Create indexes:
+   - ``appwrite databases createIndex --databaseId coupons --collectionId coupons --key titleIndex --type fulltext --attributes 'title'``
+   - ``appwrite databases createIndex --databaseId coupons --collectionId coupons --key providerIndex --type key --attributes 'provider' --orders 'ASC'``
+   - ``appwrite databases createIndex --databaseId coupons --collectionId coupons --key categoryIndex --type key --attributes 'category' --orders 'ASC'``
+
 ---
 
 ## Cloud Functions
