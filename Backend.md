@@ -128,9 +128,9 @@ Here's the complete Appwrite backend documentation section for your coupons syst
 
 2. Create the attributes:
    -  (List of Strings) favoriteCoupons: ``appwrite databases createStringAttribute --databaseId coupons --collectionId couponUsers --key favoriteCoupons --size 49 --required false --array true``
-   -(List of Strings) likedCoupons: ``appwrite databases createStringAttribute --databaseId coupons --collectionId couponUsers --key likedCoupons --size 49 --required false --array true``
+   - (List of Strings) likedCoupons: ``appwrite databases createStringAttribute --databaseId coupons --collectionId couponUsers --key likedCoupons --size 49 --required false --array true``
    - (List of Strings) dislikedCoupons: ``appwrite databases createStringAttribute --databaseId coupons --collectionId couponUsers --key dislikedCoupons --size 49 --required false --array true``
-   -(List of Strings) userMaxCoupons: ``appwrite databases createStringAttribute --databaseId coupons --collectionId couponUsers --key userMaxCoupons --size 49 --required false --array true``
+   - (List of Strings) userMaxCoupons: ``appwrite databases createStringAttribute --databaseId coupons --collectionId couponUsers --key userMaxCoupons --size 49 --required false --array true``
 
 3. Create an index:
    - ``appwrite databases createIndex --databaseId coupons --collectionId couponUsers --key userIndex --type key --attributes 'userId' --orders 'ASC'``
