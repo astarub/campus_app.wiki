@@ -147,8 +147,8 @@ Here's the complete Appwrite backend documentation section for your coupons syst
    - String discount: ``appwrite databases createStringAttribute --databaseId coupons --collectionId coupons --key discount --size 25 --required false --xdefault null``
    - Float oldPrice: ``appwrite databases createFloatAttribute --databaseId coupons --collectionId coupons --key oldPrice --required false --min 0 --max 9999 --xdefault null``
    - Float newPrice: ``appwrite databases createFloatAttribute --databaseId coupons --collectionId coupons --key newPrice --required false --min 0 --max 9999 --xdefault null``
-   - Url website: ``appwrite databases createUrlAttribute --databaseId coupons --collectionId coupons --key website --size 2048 --required false --xdefault null``
-   - Url location: ``appwrite databases createUrlAttribute --databaseId coupons --collectionId coupons --key location --size 2048 --required false --xdefault null``
+   - Url website: ``appwrite databases createUrlAttribute --databaseId coupons --collectionId coupons --key website --required false --xdefault null``
+   - Url location: ``appwrite databases createUrlAttribute --databaseId coupons --collectionId coupons --key location --required false --xdefault null``
    - Enum category: ``appwrite databases createEnumAttribute --databaseId coupons --collectionId coupons --key category --elements Essen Technik Mode Reisen Sonstiges --required true``
    - DateTime expiresAt: ``appwrite databases createDatetimeAttribute --databaseId coupons --collectionId coupons --key expiresAt --required false --xdefault null``
    - String qrCode: ``appwrite databases createStringAttribute --databaseId coupons --collectionId coupons --key qrCode --size 999 --required false --xdefault null``
